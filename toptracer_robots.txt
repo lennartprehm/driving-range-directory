@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /9shotchallenge/
+Disallow: /ballcounter/
+Disallow: /blog/
+
+Sitemap: https://toptracer.com/sitemap.xml

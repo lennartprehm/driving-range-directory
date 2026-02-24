@@ -1,0 +1,615 @@
+[
+    {
+        "id":  102383,
+        "name":  "3 Hammers Golf Complex",
+        "postal_code":  "WV10 7PP",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  true,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  18,
+                           "tracing_system":  "Inrange",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "7 days: 09:00-22:00 (last bay booking 21:30)",
+                           "reservation_system":  "booking_or_walk_in",
+                           "club_rental":  "available",
+                           "pricing":  {
+                                           "model":  "timed_bay_unlimited_balls",
+                                           "examples":  [
+                                                            "30 mins: GBP 9.00",
+                                                            "60 mins: GBP 14.00",
+                                                            "90 mins: GBP 20.50",
+                                                            "120 mins: GBP 25.50"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://3hammers.co.uk/driving-range/",
+                        "https://3hammers.co.uk/faqs/"
+                    ]
+    },
+    {
+        "id":  102434,
+        "name":  "Trafford Golf Centre",
+        "postal_code":  "M17 8PG",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  false,
+                           "covered":  true,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  53,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Sun-Wed: 08:00-20:00, Thu-Sat: 08:00-20:00",
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "available (GBP 10 off-peak, GBP 15 peak)",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "Off-peak 40/80/120 balls: GBP 6/10/13",
+                                                            "Peak 40/80/120 balls: GBP 8/12/15"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://traffordgolfcentre.co.uk/driving-range/"
+                    ]
+    },
+    {
+        "id":  101223,
+        "name":  "Oaks Golf Centre",
+        "postal_code":  "SM5 4AN",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  null,
+                           "indoor":  false,
+                           "outdoor":  true,
+                           "covered":  true,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  24,
+                           "tracing_system":  "Trackman",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Mon-Fri: 09:00-20:00 (last balls 19:30), Sat-Sun: 09:00-19:00 (last balls 18:30)",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "30 balls: GBP 5.00",
+                                                            "50 balls: GBP 8.00",
+                                                            "100 balls: GBP 12.00"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://theoaksgolf.co.uk/driving-range/",
+                        "https://theoaksgolf.co.uk/about-us/"
+                    ]
+    },
+    {
+        "id":  100870,
+        "name":  "Horne Park Golf Centre",
+        "postal_code":  "RH9 8JP",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  true,
+                           "covered":  true,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  19,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  null,
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "available",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "25 balls: GBP 5.00",
+                                                            "50 balls: GBP 8.50",
+                                                            "75 balls: GBP 12.00",
+                                                            "100 balls: GBP 13.50"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://hornepark.co.uk/practice/"
+                    ]
+    },
+    {
+        "id":  101474,
+        "name":  "Sandown Park Golf Centre",
+        "postal_code":  "KT10 8AN",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  null,
+                           "indoor":  false,
+                           "outdoor":  true,
+                           "covered":  true,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  33,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  null,
+                           "reservation_system":  "booking_required",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  "timed_ball_packages",
+                                           "examples":  [
+                                                            "55 balls (30 min): GBP 9.50 online, GBP 11.50 walk-in",
+                                                            "110 balls (60 min): GBP 14.00 online, GBP 16.00 walk-in"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.sandownparkgolf.com/driving-range"
+                    ]
+    },
+    {
+        "id":  101401,
+        "name":  "Rother Valley Golf Centre",
+        "postal_code":  "S26 5PQ",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  24,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Winter: Mon-Fri 09:00-21:00, Sat-Sun 09:00-19:00",
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "30 balls: GBP 6.00",
+                                                            "60 balls: GBP 9.00",
+                                                            "100 balls: GBP 12.00"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.rothervalleygolfcentre.co.uk/driving-range-opening-times-and-prices-2/"
+                    ]
+    },
+    {
+        "id":  101726,
+        "name":  "Thornbury Golf Centre",
+        "postal_code":  "BS35 3XL",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  23,
+                           "tracing_system":  "Trackman",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Mon-Sun 09:30-21:00 (Tue opens 10:00)",
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "available_for_some_group_packages",
+                           "pricing":  {
+                                           "model":  "timed_unlimited_or_basket",
+                                           "examples":  [
+                                                            "25 mins unlimited: GBP 9.00",
+                                                            "55 mins unlimited: GBP 16.00",
+                                                            "Small/Medium/Large basket (20/50/100): GBP 3.50/9.00/13.00"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://thornburygc.co.uk/trackman-range/",
+                        "https://thornburygc.co.uk/contact/"
+                    ]
+    },
+    {
+        "id":  101654,
+        "name":  "Sunbury Golf Centre",
+        "postal_code":  "TW17 8QA",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  null,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  null,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  null,
+                           "operating_hours":  "Driving range Mon-Sun 07:30-21:00 (last balls 20:00)",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://sunburygolf.co.uk/"
+                    ]
+    },
+    {
+        "id":  101741,
+        "name":  "Tilgate Forest Golf Centre",
+        "postal_code":  "RH10 5EU",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  35,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Toptracer range listed as Mon-Fri 09:00-21:00, Sat-Sun 09:00-21:00",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://crawley.gov.uk/culture/sport-and-leisure/outdoor-sport/tilgate-forest-golf-centre",
+                        "https://www.glendalegolf.co.uk/tilgate-forest-golf-centre/"
+                    ]
+    },
+    {
+        "id":  101626,
+        "name":  "Stockwood Park Golf Centre",
+        "postal_code":  "LU1 4LX",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  21,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Driving range listed as Mon-Sat 08:00-20:00, Sun 08:00-18:00 (see seasonal/bank-holiday variations)",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.activeluton.co.uk/locations/stockwood-park-golf-centre"
+                    ]
+    },
+    {
+        "id":  100505,
+        "name":  "Delapre Golf Centre",
+        "postal_code":  "NN4 7DU",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  28,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  null,
+                           "operating_hours":  null,
+                           "reservation_system":  "booking_available",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  "timed_toptracer",
+                                           "examples":  [
+                                                            "Toptracer 30 minutes: GBP 3.75",
+                                                            "Toptracer 45 minutes: GBP 5.75"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.delapregolfcentre.com/",
+                        "https://www.delapregolfcentre.com/visitors"
+                    ]
+    },
+    {
+        "id":  102637,
+        "name":  "Stonebridge Lake Driving Range",
+        "postal_code":  "CV7 7PL",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  true,
+                           "covered":  null,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  null,
+                           "tracing_system":  "Trackman",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Daily 07:30-21:00 (Trackman from 09:00)",
+                           "reservation_system":  "booking_or_walk_in",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://stonebridgedrivingrange.co.uk/"
+                    ]
+    },
+    {
+        "id":  101895,
+        "name":  "Whitehill Golf Centre",
+        "postal_code":  "SG12 0JS",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  true,
+                           "covered":  null,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  null,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Range open dawn-dusk daily; Wed/Thu evenings until 21:00; Tuesday opens 10:00",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://whitehillgolf.co.uk/"
+                    ]
+    },
+    {
+        "id":  101878,
+        "name":  "Wexham Park Golf Centre",
+        "postal_code":  "SL3 6ND",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  null,
+                           "tracing_system":  "InRange",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  null,
+                           "reservation_system":  "booking_available",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://visitors.brsgolf.com/wexhampark18"
+                    ]
+    },
+    {
+        "id":  101343,
+        "name":  "Ramsdale Park Golf Centre",
+        "postal_code":  "NG14 6NU",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  20,
+                           "tracing_system":  "Trackman",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Monday-Sunday 09:00-22:00 (last balls 45 mins before close)",
+                           "reservation_system":  "booking_available",
+                           "club_rental":  "complimentary for selected group packages",
+                           "pricing":  {
+                                           "model":  "timed_unlimited_balls",
+                                           "examples":  [
+                                                            "25 mins: GBP 9.00",
+                                                            "55 mins: GBP 17.00",
+                                                            "1h25: GBP 25.00",
+                                                            "1h55: GBP 32.00"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://ramsdaleparkgc.co.uk/trackman/",
+                        "https://ramsdaleparkgc.co.uk/"
+                    ]
+    },
+    {
+        "id":  101380,
+        "name":  "Rivenhall Oaks Golf Centre",
+        "postal_code":  "CM8 2PS",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  false,
+                           "covered":  true,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  15,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Mon-Fri 08:00-21:00; weekends 07:00-18:00 (winter) / 19:00 (summer)",
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "complimentary use of some irons",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "25 balls: GBP 4.00",
+                                                            "50 balls: GBP 6.60",
+                                                            "75 balls: GBP 8.80",
+                                                            "100 balls: GBP 9.95"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.rivenhalloaksgolf.com/rivenhall-oaks-golf-centre/driving-range.htm"
+                    ]
+    },
+    {
+        "id":  100999,
+        "name":  "Leeds Golf Centre",
+        "postal_code":  "LS17 9JW",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  false,
+                           "covered":  true,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  19,
+                           "tracing_system":  "Toptracer",
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Daily 08:00-22:00 (last balls 45 mins before close)",
+                           "reservation_system":  "walk_in",
+                           "club_rental":  "available",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.leedsgolfcentre.com/visit",
+                        "https://www.leedsgolfcentre.com/news_articles/view/131"
+                    ]
+    },
+    {
+        "id":  101980,
+        "name":  "Wycombe Heights Golf Centre",
+        "postal_code":  "HP10 9SZ",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  null,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  null,
+                           "operating_hours":  "Range schedule reported as Mon 11:00-22:00, Tue-Fri 08:00-22:00, Sat-Sun 07:00-21:00 (last balls typically 1 hour before close)",
+                           "reservation_system":  "booking_required",
+                           "club_rental":  "unknown",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://wycombeheightsgc.co.uk/golf/green-fees/",
+                        "https://www.golfpost.com/cms/wycombe-heights-adjusts-driving-range-hours-from-april-2025-dijv8g2mosc-birdie"
+                    ]
+    },
+    {
+        "id":  100224,
+        "name":  "Bramford Golf Centre",
+        "postal_code":  "IP8 4JS",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  true,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  true,
+                           "number_of_bays":  22,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  "Weekdays 09:00-20:00; Weekends 08:00-17:00/17:30",
+                           "reservation_system":  "unknown",
+                           "club_rental":  "available (from GBP 1)",
+                           "pricing":  {
+                                           "model":  "per_basket",
+                                           "examples":  [
+                                                            "25 balls: GBP 3.50",
+                                                            "60 balls: GBP 6.00",
+                                                            "90 balls: GBP 7.00",
+                                                            "120 balls: GBP 8.00"
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://www.bramfordgc.co.uk/"
+                    ]
+    },
+    {
+        "id":  100160,
+        "name":  "Birchwood Park Golf Centre",
+        "postal_code":  "DA2 7HJ",
+        "verified_on":  "2026-02-23",
+        "structured":  {
+                           "open_to_non_members":  null,
+                           "indoor":  false,
+                           "outdoor":  null,
+                           "covered":  null,
+                           "lighting_night_practice":  null,
+                           "number_of_bays":  30,
+                           "tracing_system":  null,
+                           "pro_shop_on_site":  true,
+                           "operating_hours":  null,
+                           "reservation_system":  "booking_available",
+                           "club_rental":  "available_on_site",
+                           "pricing":  {
+                                           "model":  null,
+                                           "examples":  [
+
+                                                        ]
+                                       },
+                           "wait_time_peak_hours":  null
+                       },
+        "sources":  [
+                        "https://birchwoodparkgc.co.uk/",
+                        "https://birchwoodparkgc.co.uk/green-fees/"
+                    ]
+    }
+]

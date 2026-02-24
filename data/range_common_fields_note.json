@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "generated_on": "2026-02-23",
+    "generated_by": "codex",
+    "based_on_file": "data/range_enrichment_20.json",
+    "sample_size": 20,
+    "scope": "Fields frequently published by UK range/club websites and opportunities for schema expansion"
+  },
+  "current_schema_coverage": [
+    {
+      "field": "indoor",
+      "known_values": 20,
+      "total": 20,
+      "coverage_pct": 100
+    },
+    {
+      "field": "pro_shop_on_site",
+      "known_values": 17,
+      "total": 20,
+      "coverage_pct": 85
+    },
+    {
+      "field": "open_to_non_members",
+      "known_values": 16,
+      "total": 20,
+      "coverage_pct": 80
+    },
+    {
+      "field": "number_of_bays",
+      "known_values": 15,
+      "total": 20,
+      "coverage_pct": 75
+    },
+    {
+      "field": "operating_hours",
+      "known_values": 15,
+      "total": 20,
+      "coverage_pct": 75
+    },
+    {
+      "field": "reservation_system",
+      "known_values": 14,
+      "total": 20,
+      "coverage_pct": 70
+    },
+    {
+      "field": "tracing_system",
+      "known_values": 12,
+      "total": 20,
+      "coverage_pct": 60
+    },
+    {
+      "field": "pricing.examples",
+      "known_values": 11,
+      "total": 20,
+      "coverage_pct": 55
+    },
+    {
+      "field": "lighting_night_practice",
+      "known_values": 10,
+      "total": 20,
+      "coverage_pct": 50
+    },
+    {
+      "field": "club_rental",
+      "known_values": 9,
+      "total": 20,
+      "coverage_pct": 45
+    },
+    {
+      "field": "outdoor",
+      "known_values": 8,
+      "total": 20,
+      "coverage_pct": 40
+    },
+    {
+      "field": "covered",
+      "known_values": 7,
+      "total": 20,
+      "coverage_pct": 35
+    },
+    {
+      "field": "wait_time_peak_hours",
+      "known_values": 0,
+      "total": 20,
+      "coverage_pct": 0
+    }
+  ],
+  "often_published_additional_fields": [
+    {
+      "field": "last_balls_or_last_entry_time",
+      "why_it_matters": "Avoids wasted journeys; many sites separate closing time and last balls cutoff.",
+      "suggested_type": "string"
+    },
+    {
+      "field": "bay_types_breakdown",
+      "why_it_matters": "Sites often publish split between covered/outdoor and tech-enabled bays.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "booking_window_and_policy",
+      "why_it_matters": "Users care whether same-day booking is possible and whether walk-ins are accepted at peak times.",
+      "suggested_type": "string"
+    },
+    {
+      "field": "payment_methods_and_cashless",
+      "why_it_matters": "Card-only and app-credit systems are commonly stated and affect on-arrival experience.",
+      "suggested_type": "array[string]"
+    },
+    {
+      "field": "coaching_and_lessons",
+      "why_it_matters": "A frequent conversion point for beginners; often listed with academy/pro availability.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "practice_facilities",
+      "why_it_matters": "Many venues list putting/chipping/bunker areas alongside the range.",
+      "suggested_type": "array[string]"
+    },
+    {
+      "field": "equipment_hire_detail",
+      "why_it_matters": "Sites frequently specify rental brand, left/right handedness, and junior availability.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "peak_offpeak_pricing_windows",
+      "why_it_matters": "Price alone is less useful than the time window when that price applies.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "loyalty_passes_and_ball_credit_bundles",
+      "why_it_matters": "Commonly advertised offers can materially change value ranking between nearby venues.",
+      "suggested_type": "array[object]"
+    },
+    {
+      "field": "family_and_junior_access_rules",
+      "why_it_matters": "Frequent policy detail (minimum age, supervision requirements) for weekend leisure users.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "parking_and_ev_charging",
+      "why_it_matters": "Often displayed in FAQs and useful for destination choice.",
+      "suggested_type": "object"
+    },
+    {
+      "field": "food_and_drink_availability",
+      "why_it_matters": "Cafes and bay service are common differentiators on commercial range pages.",
+      "suggested_type": "object"
+    }
+  ]
+}

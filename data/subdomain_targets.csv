@@ -1,0 +1,203 @@
+type,name,subdomain,url
+town,London,london,https://london.driving-ranges.co.uk/
+town,Birmingham,birmingham,https://birmingham.driving-ranges.co.uk/
+town,Manchester,manchester,https://manchester.driving-ranges.co.uk/
+town,Glasgow,glasgow,https://glasgow.driving-ranges.co.uk/
+town,Leeds,leeds,https://leeds.driving-ranges.co.uk/
+town,Liverpool,liverpool,https://liverpool.driving-ranges.co.uk/
+town,Newcastle upon Tyne,newcastle-upon-tyne,https://newcastle-upon-tyne.driving-ranges.co.uk/
+town,Sheffield,sheffield,https://sheffield.driving-ranges.co.uk/
+town,Bristol,bristol,https://bristol.driving-ranges.co.uk/
+town,Edinburgh,edinburgh,https://edinburgh.driving-ranges.co.uk/
+town,Leicester,leicester,https://leicester.driving-ranges.co.uk/
+town,Coventry,coventry,https://coventry.driving-ranges.co.uk/
+town,Bradford,bradford,https://bradford.driving-ranges.co.uk/
+town,Cardiff,cardiff,https://cardiff.driving-ranges.co.uk/
+town,Belfast,belfast,https://belfast.driving-ranges.co.uk/
+town,Nottingham,nottingham,https://nottingham.driving-ranges.co.uk/
+town,Kingston upon Hull,kingston-upon-hull,https://kingston-upon-hull.driving-ranges.co.uk/
+town,Stoke-on-Trent,stoke-on-trent,https://stoke-on-trent.driving-ranges.co.uk/
+town,Wolverhampton,wolverhampton,https://wolverhampton.driving-ranges.co.uk/
+town,Plymouth,plymouth,https://plymouth.driving-ranges.co.uk/
+town,Southampton,southampton,https://southampton.driving-ranges.co.uk/
+town,Reading,reading,https://reading.driving-ranges.co.uk/
+town,Derby,derby,https://derby.driving-ranges.co.uk/
+town,Dudley,dudley,https://dudley.driving-ranges.co.uk/
+town,Northampton,northampton,https://northampton.driving-ranges.co.uk/
+town,Portsmouth,portsmouth,https://portsmouth.driving-ranges.co.uk/
+town,Luton,luton,https://luton.driving-ranges.co.uk/
+town,Milton Keynes,milton-keynes,https://milton-keynes.driving-ranges.co.uk/
+town,Preston,preston,https://preston.driving-ranges.co.uk/
+town,Aberdeen,aberdeen,https://aberdeen.driving-ranges.co.uk/
+town,Bournemouth,bournemouth,https://bournemouth.driving-ranges.co.uk/
+town,Norwich,norwich,https://norwich.driving-ranges.co.uk/
+town,Swindon,swindon,https://swindon.driving-ranges.co.uk/
+town,Southend-on-Sea,southend-on-sea,https://southend-on-sea.driving-ranges.co.uk/
+town,Sunderland,sunderland,https://sunderland.driving-ranges.co.uk/
+town,Walsall,walsall,https://walsall.driving-ranges.co.uk/
+town,Poole,poole,https://poole.driving-ranges.co.uk/
+town,York,york,https://york.driving-ranges.co.uk/
+town,Middlesbrough,middlesbrough,https://middlesbrough.driving-ranges.co.uk/
+town,Peterborough,peterborough,https://peterborough.driving-ranges.co.uk/
+town,Cambridge,cambridge,https://cambridge.driving-ranges.co.uk/
+town,Doncaster,doncaster,https://doncaster.driving-ranges.co.uk/
+town,Chelmsford,chelmsford,https://chelmsford.driving-ranges.co.uk/
+town,Exeter,exeter,https://exeter.driving-ranges.co.uk/
+town,Gloucester,gloucester,https://gloucester.driving-ranges.co.uk/
+town,Ipswich,ipswich,https://ipswich.driving-ranges.co.uk/
+town,Blackpool,blackpool,https://blackpool.driving-ranges.co.uk/
+town,Colchester,colchester,https://colchester.driving-ranges.co.uk/
+town,Bath,bath,https://bath.driving-ranges.co.uk/
+town,Maidstone,maidstone,https://maidstone.driving-ranges.co.uk/
+town,Oxford,oxford,https://oxford.driving-ranges.co.uk/
+town,Watford,watford,https://watford.driving-ranges.co.uk/
+town,Slough,slough,https://slough.driving-ranges.co.uk/
+town,Crawley,crawley,https://crawley.driving-ranges.co.uk/
+town,Bolton,bolton,https://bolton.driving-ranges.co.uk/
+town,Rotherham,rotherham,https://rotherham.driving-ranges.co.uk/
+town,Stockport,stockport,https://stockport.driving-ranges.co.uk/
+town,Warrington,warrington,https://warrington.driving-ranges.co.uk/
+town,Solihull,solihull,https://solihull.driving-ranges.co.uk/
+town,Salford,salford,https://salford.driving-ranges.co.uk/
+town,Basildon,basildon,https://basildon.driving-ranges.co.uk/
+town,Basingstoke,basingstoke,https://basingstoke.driving-ranges.co.uk/
+town,High Wycombe,high-wycombe,https://high-wycombe.driving-ranges.co.uk/
+town,Cheltenham,cheltenham,https://cheltenham.driving-ranges.co.uk/
+town,Newport,newport,https://newport.driving-ranges.co.uk/
+town,Eastbourne,eastbourne,https://eastbourne.driving-ranges.co.uk/
+town,Hastings,hastings,https://hastings.driving-ranges.co.uk/
+town,Worthing,worthing,https://worthing.driving-ranges.co.uk/
+town,Margate,margate,https://margate.driving-ranges.co.uk/
+town,Birkenhead,birkenhead,https://birkenhead.driving-ranges.co.uk/
+town,Burnley,burnley,https://burnley.driving-ranges.co.uk/
+town,Oldham,oldham,https://oldham.driving-ranges.co.uk/
+town,Rochdale,rochdale,https://rochdale.driving-ranges.co.uk/
+town,Huddersfield,huddersfield,https://huddersfield.driving-ranges.co.uk/
+town,Halifax,halifax,https://halifax.driving-ranges.co.uk/
+town,Wigan,wigan,https://wigan.driving-ranges.co.uk/
+town,Barnsley,barnsley,https://barnsley.driving-ranges.co.uk/
+town,Telford,telford,https://telford.driving-ranges.co.uk/
+town,Nuneaton,nuneaton,https://nuneaton.driving-ranges.co.uk/
+town,Grimsby,grimsby,https://grimsby.driving-ranges.co.uk/
+town,Lincoln,lincoln,https://lincoln.driving-ranges.co.uk/
+town,Carlisle,carlisle,https://carlisle.driving-ranges.co.uk/
+town,Dundee,dundee,https://dundee.driving-ranges.co.uk/
+town,Inverness,inverness,https://inverness.driving-ranges.co.uk/
+town,Paisley,paisley,https://paisley.driving-ranges.co.uk/
+town,Ayr,ayr,https://ayr.driving-ranges.co.uk/
+town,Falkirk,falkirk,https://falkirk.driving-ranges.co.uk/
+town,Stirling,stirling,https://stirling.driving-ranges.co.uk/
+town,Perth,perth,https://perth.driving-ranges.co.uk/
+town,Kilmarnock,kilmarnock,https://kilmarnock.driving-ranges.co.uk/
+town,Dumbarton,dumbarton,https://dumbarton.driving-ranges.co.uk/
+town,Elgin,elgin,https://elgin.driving-ranges.co.uk/
+town,Bangor,bangor,https://bangor.driving-ranges.co.uk/
+town,Wrexham,wrexham,https://wrexham.driving-ranges.co.uk/
+town,Swansea,swansea,https://swansea.driving-ranges.co.uk/
+town,Chatham,chatham,https://chatham.driving-ranges.co.uk/
+town,Gillingham,gillingham,https://gillingham.driving-ranges.co.uk/
+town,Guildford,guildford,https://guildford.driving-ranges.co.uk/
+town,Harlow,harlow,https://harlow.driving-ranges.co.uk/
+town,St Albans,st-albans,https://st-albans.driving-ranges.co.uk/
+county,Bedfordshire,bedfordshire,https://bedfordshire.driving-ranges.co.uk/
+county,Berkshire,berkshire,https://berkshire.driving-ranges.co.uk/
+county,Buckinghamshire,buckinghamshire,https://buckinghamshire.driving-ranges.co.uk/
+county,Cambridgeshire,cambridgeshire,https://cambridgeshire.driving-ranges.co.uk/
+county,Cheshire,cheshire,https://cheshire.driving-ranges.co.uk/
+county,City of London,city-of-london,https://city-of-london.driving-ranges.co.uk/
+county,Cornwall,cornwall,https://cornwall.driving-ranges.co.uk/
+county,Cumbria,cumbria,https://cumbria.driving-ranges.co.uk/
+county,Derbyshire,derbyshire,https://derbyshire.driving-ranges.co.uk/
+county,Devon,devon,https://devon.driving-ranges.co.uk/
+county,Dorset,dorset,https://dorset.driving-ranges.co.uk/
+county,County Durham,county-durham,https://county-durham.driving-ranges.co.uk/
+county,East Riding of Yorkshire,east-riding-of-yorkshire,https://east-riding-of-yorkshire.driving-ranges.co.uk/
+county,East Sussex,east-sussex,https://east-sussex.driving-ranges.co.uk/
+county,Essex,essex,https://essex.driving-ranges.co.uk/
+county,Gloucestershire,gloucestershire,https://gloucestershire.driving-ranges.co.uk/
+county,Greater London,greater-london,https://greater-london.driving-ranges.co.uk/
+county,Greater Manchester,greater-manchester,https://greater-manchester.driving-ranges.co.uk/
+county,Hampshire,hampshire,https://hampshire.driving-ranges.co.uk/
+county,Herefordshire,herefordshire,https://herefordshire.driving-ranges.co.uk/
+county,Hertfordshire,hertfordshire,https://hertfordshire.driving-ranges.co.uk/
+county,Isle of Wight,isle-of-wight,https://isle-of-wight.driving-ranges.co.uk/
+county,Kent,kent,https://kent.driving-ranges.co.uk/
+county,Lancashire,lancashire,https://lancashire.driving-ranges.co.uk/
+county,Leicestershire,leicestershire,https://leicestershire.driving-ranges.co.uk/
+county,Lincolnshire,lincolnshire,https://lincolnshire.driving-ranges.co.uk/
+county,Merseyside,merseyside,https://merseyside.driving-ranges.co.uk/
+county,Norfolk,norfolk,https://norfolk.driving-ranges.co.uk/
+county,North Yorkshire,north-yorkshire,https://north-yorkshire.driving-ranges.co.uk/
+county,Northamptonshire,northamptonshire,https://northamptonshire.driving-ranges.co.uk/
+county,Northumberland,northumberland,https://northumberland.driving-ranges.co.uk/
+county,Nottinghamshire,nottinghamshire,https://nottinghamshire.driving-ranges.co.uk/
+county,Oxfordshire,oxfordshire,https://oxfordshire.driving-ranges.co.uk/
+county,Rutland,rutland,https://rutland.driving-ranges.co.uk/
+county,Shropshire,shropshire,https://shropshire.driving-ranges.co.uk/
+county,Somerset,somerset,https://somerset.driving-ranges.co.uk/
+county,South Yorkshire,south-yorkshire,https://south-yorkshire.driving-ranges.co.uk/
+county,Staffordshire,staffordshire,https://staffordshire.driving-ranges.co.uk/
+county,Suffolk,suffolk,https://suffolk.driving-ranges.co.uk/
+county,Surrey,surrey,https://surrey.driving-ranges.co.uk/
+county,Tyne and Wear,tyne-and-wear,https://tyne-and-wear.driving-ranges.co.uk/
+county,Warwickshire,warwickshire,https://warwickshire.driving-ranges.co.uk/
+county,West Midlands,west-midlands,https://west-midlands.driving-ranges.co.uk/
+county,West Sussex,west-sussex,https://west-sussex.driving-ranges.co.uk/
+county,West Yorkshire,west-yorkshire,https://west-yorkshire.driving-ranges.co.uk/
+county,Wiltshire,wiltshire,https://wiltshire.driving-ranges.co.uk/
+county,Worcestershire,worcestershire,https://worcestershire.driving-ranges.co.uk/
+county,Isle of Anglesey,isle-of-anglesey,https://isle-of-anglesey.driving-ranges.co.uk/
+county,Gwynedd,gwynedd,https://gwynedd.driving-ranges.co.uk/
+county,Conwy,conwy,https://conwy.driving-ranges.co.uk/
+county,Denbighshire,denbighshire,https://denbighshire.driving-ranges.co.uk/
+county,Flintshire,flintshire,https://flintshire.driving-ranges.co.uk/
+county,Wrexham County Borough,wrexham-county-borough,https://wrexham-county-borough.driving-ranges.co.uk/
+county,Powys,powys,https://powys.driving-ranges.co.uk/
+county,Ceredigion,ceredigion,https://ceredigion.driving-ranges.co.uk/
+county,Pembrokeshire,pembrokeshire,https://pembrokeshire.driving-ranges.co.uk/
+county,Carmarthenshire,carmarthenshire,https://carmarthenshire.driving-ranges.co.uk/
+county,Neath Port Talbot,neath-port-talbot,https://neath-port-talbot.driving-ranges.co.uk/
+county,Bridgend,bridgend,https://bridgend.driving-ranges.co.uk/
+county,Rhondda Cynon Taf,rhondda-cynon-taf,https://rhondda-cynon-taf.driving-ranges.co.uk/
+county,Vale of Glamorgan,vale-of-glamorgan,https://vale-of-glamorgan.driving-ranges.co.uk/
+county,Caerphilly,caerphilly,https://caerphilly.driving-ranges.co.uk/
+county,Torfaen,torfaen,https://torfaen.driving-ranges.co.uk/
+county,Monmouthshire,monmouthshire,https://monmouthshire.driving-ranges.co.uk/
+county,Blaenau Gwent,blaenau-gwent,https://blaenau-gwent.driving-ranges.co.uk/
+county,Merthyr Tydfil,merthyr-tydfil,https://merthyr-tydfil.driving-ranges.co.uk/
+county,Aberdeen City,aberdeen-city,https://aberdeen-city.driving-ranges.co.uk/
+county,Aberdeenshire,aberdeenshire,https://aberdeenshire.driving-ranges.co.uk/
+county,Angus,angus,https://angus.driving-ranges.co.uk/
+county,Argyll and Bute,argyll-and-bute,https://argyll-and-bute.driving-ranges.co.uk/
+county,City of Edinburgh,city-of-edinburgh,https://city-of-edinburgh.driving-ranges.co.uk/
+county,Clackmannanshire,clackmannanshire,https://clackmannanshire.driving-ranges.co.uk/
+county,Dumfries and Galloway,dumfries-and-galloway,https://dumfries-and-galloway.driving-ranges.co.uk/
+county,Dundee City,dundee-city,https://dundee-city.driving-ranges.co.uk/
+county,East Ayrshire,east-ayrshire,https://east-ayrshire.driving-ranges.co.uk/
+county,East Dunbartonshire,east-dunbartonshire,https://east-dunbartonshire.driving-ranges.co.uk/
+county,East Lothian,east-lothian,https://east-lothian.driving-ranges.co.uk/
+county,East Renfrewshire,east-renfrewshire,https://east-renfrewshire.driving-ranges.co.uk/
+county,Fife,fife,https://fife.driving-ranges.co.uk/
+county,Glasgow City,glasgow-city,https://glasgow-city.driving-ranges.co.uk/
+county,Highland,highland,https://highland.driving-ranges.co.uk/
+county,Inverclyde,inverclyde,https://inverclyde.driving-ranges.co.uk/
+county,Midlothian,midlothian,https://midlothian.driving-ranges.co.uk/
+county,Moray,moray,https://moray.driving-ranges.co.uk/
+county,Na h-Eileanan Siar,na-h-eileanan-siar,https://na-h-eileanan-siar.driving-ranges.co.uk/
+county,North Ayrshire,north-ayrshire,https://north-ayrshire.driving-ranges.co.uk/
+county,North Lanarkshire,north-lanarkshire,https://north-lanarkshire.driving-ranges.co.uk/
+county,Orkney Islands,orkney-islands,https://orkney-islands.driving-ranges.co.uk/
+county,Perth and Kinross,perth-and-kinross,https://perth-and-kinross.driving-ranges.co.uk/
+county,Renfrewshire,renfrewshire,https://renfrewshire.driving-ranges.co.uk/
+county,Scottish Borders,scottish-borders,https://scottish-borders.driving-ranges.co.uk/
+county,Shetland Islands,shetland-islands,https://shetland-islands.driving-ranges.co.uk/
+county,South Ayrshire,south-ayrshire,https://south-ayrshire.driving-ranges.co.uk/
+county,South Lanarkshire,south-lanarkshire,https://south-lanarkshire.driving-ranges.co.uk/
+county,West Dunbartonshire,west-dunbartonshire,https://west-dunbartonshire.driving-ranges.co.uk/
+county,West Lothian,west-lothian,https://west-lothian.driving-ranges.co.uk/
+county,County Antrim,county-antrim,https://county-antrim.driving-ranges.co.uk/
+county,County Armagh,county-armagh,https://county-armagh.driving-ranges.co.uk/
+county,County Down,county-down,https://county-down.driving-ranges.co.uk/
+county,County Fermanagh,county-fermanagh,https://county-fermanagh.driving-ranges.co.uk/
+county,County Londonderry,county-londonderry,https://county-londonderry.driving-ranges.co.uk/
+county,County Tyrone,county-tyrone,https://county-tyrone.driving-ranges.co.uk/
