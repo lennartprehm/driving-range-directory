@@ -284,10 +284,12 @@ function getViewportPadding(zoom = 7) {
 }
 
 function getMarkerBudget(zoom = 8) {
-  if (zoom >= 12) return 900
-  if (zoom >= 10) return 900
-  if (zoom >= 8) return 900
-  return 900
+  if (zoom >= 12) return 450
+  if (zoom >= 10) return 320
+  if (zoom >= 9) return 240
+  if (zoom >= 8) return 180
+  if (zoom >= 7) return 120
+  return 80
 }
 
 function getViewportPayload(map) {

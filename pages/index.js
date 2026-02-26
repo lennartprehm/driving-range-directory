@@ -24,8 +24,9 @@ import { resolvePresetFromHost, resolvePresetFromQueryParam } from "../lib/subdo
 
 const MapView = dynamic(() => import("../components/MapView"), { ssr: false })
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://driving-ranges.co.uk"
-const DEFAULT_ORIGIN = { lat: 54.3, lng: -2.3 }
+const DEFAULT_ORIGIN = { lat: 51.5074, lng: -0.1278 }
 const MAX_VIEWPORT_CANDIDATES = 550
+const MIN_VIEWPORT_SYNC_ZOOM = 8
 const normalizedLocations = sortLocations(
   dedupeById(rawLocations.map((entry) => getEnrichedLocation(normalizeLocation(entry)))).filter(
     (entry) => entry.hasCoords
@@ -35,6 +36,7 @@ const normalizedLocations = sortLocations(
 
 export default function Home() {
   const [query, setQuery] = useState("")
+  const [debouncedQuery, setDebouncedQuery] = useState("")
   const sortBy = "nearest"
   const [selectedId, setSelectedId] = useState(null)
   const [visibleCount, setVisibleCount] = useState(20)
@@ -49,11 +51,19 @@ export default function Home() {
   const hasSeenViewportChangeRef = useRef(false)
   const lastViewportForQueryResetRef = useRef(null)
   const lastQueryInputAtRef = useRef(0)
-  const postcodeQuery = useMemo(() => parseUkPostcodeQuery(query), [query])
-  const hasActiveSearch = query.trim().length > 0
+  const effectiveQuery = useMemo(() => debouncedQuery.trim(), [debouncedQuery])
+  const postcodeQuery = useMemo(() => parseUkPostcodeQuery(effectiveQuery), [effectiveQuery])
+  const hasActiveSearch = effectiveQuery.length >= 3 || Boolean(postcodeQuery)
 
   useEffect(() => {
     lastQueryInputAtRef.current = Date.now()
+  }, [query])
+
+  useEffect(() => {
+    const timeoutId = setTimeout(() => {
+      setDebouncedQuery(query)
+    }, 500)
+    return () => clearTimeout(timeoutId)
   }, [query])
 
   useEffect(() => {
@@ -114,7 +124,7 @@ export default function Home() {
   }, [postcodeQuery])
 
   const rankedResults = useMemo(() => {
-    const q = query.trim().toLowerCase()
+    const q = effectiveQuery.toLowerCase()
     const queryTokens = q.split(/\s+/).filter(Boolean)
     const locationQuery = isLikelyLocationQuery(q)
     const postcodePoint = postcodeGeo.point
@@ -148,7 +158,9 @@ export default function Home() {
     const scored = q
       ? base
           .map((loc) => {
-            const score = buildSearchScore(loc, q, queryTokens)
+            const score = locationQuery
+              ? buildLocationSearchScore(loc, q, queryTokens)
+              : buildSearchScore(loc, q, queryTokens)
             return { ...loc, _searchScore: score }
           })
           .filter((loc) => loc._searchScore > 0)
@@ -181,10 +193,10 @@ export default function Home() {
     }
 
     return sortLocations(base, sortBy)
-  }, [query, sortBy, originPoint, postcodeGeo, postcodeQuery])
+  }, [effectiveQuery, sortBy, originPoint, postcodeGeo, postcodeQuery])
 
   const viewportScoped = useMemo(() => {
-    const shouldScope = mapViewport && !hasActiveSearch
+    const shouldScope = mapViewport && mapViewport.zoom >= MIN_VIEWPORT_SYNC_ZOOM && !hasActiveSearch
     if (!shouldScope) return rankedResults
 
     const center = mapViewport.center || originPoint
@@ -221,12 +233,18 @@ export default function Home() {
       }
     }
 
-    const coords = rankedResults.filter((loc) => loc.hasCoords).slice(0, 80)
+    const locationQuery = isLikelyLocationQuery(effectiveQuery)
+    const locationFocusedCoords = rankedResults
+      .filter((loc) => loc.hasCoords && isStrongLocationMatch(loc, effectiveQuery))
+      .slice(0, 80)
+    const coords = (locationQuery && locationFocusedCoords.length > 0
+      ? locationFocusedCoords
+      : rankedResults.filter((loc) => loc.hasCoords).slice(0, 80))
     if (coords.length === 0) return null
 
     if (coords.length === 1) {
       return {
-        key: `single:${coords[0].id}:${query.trim().toLowerCase()}`,
+        key: `single:${coords[0].id}:${effectiveQuery.toLowerCase()}`,
         center: { lat: coords[0].lat, lng: coords[0].lng },
         zoom: 12
       }
@@ -236,10 +254,10 @@ export default function Home() {
     if (!bounds) return null
 
     return {
-      key: `bounds:${query.trim().toLowerCase()}:${coords.length}:${coords[0].id}`,
+      key: `bounds:${effectiveQuery.toLowerCase()}:${coords.length}:${coords[0].id}`,
       bounds
     }
-  }, [hasActiveSearch, postcodeQuery, postcodeGeo, rankedResults, query])
+  }, [hasActiveSearch, postcodeQuery, postcodeGeo, rankedResults, effectiveQuery])
 
   useEffect(() => {
     setVisibleCount(20)
@@ -286,7 +304,7 @@ export default function Home() {
 
     if (!hasSeenViewportChangeRef.current) {
       hasSeenViewportChangeRef.current = true
-    } else if (query.trim() && movedEnoughToReset && elapsedSinceQueryInput > 1400) {
+    } else if (effectiveQuery && movedEnoughToReset && elapsedSinceQueryInput > 1400) {
       // Map-first interaction overrides typed search after a meaningful pan/zoom.
       setQuery("")
     }
@@ -296,7 +314,7 @@ export default function Home() {
       if (isSimilarViewport(prev, viewport)) return prev
       return viewport
     })
-  }, [query])
+  }, [effectiveQuery])
 
   const isViewportMode = Boolean(mapViewport) && !hasActiveSearch
 
@@ -366,6 +384,14 @@ export default function Home() {
           </div>
 
           <div className="list-panel">
+            {mapViewport && !hasActiveSearch && mapViewport.zoom < MIN_VIEWPORT_SYNC_ZOOM && (
+              <div className="empty-state">
+                <h2>Zoom in to refine map and list</h2>
+                <p>
+                  Move closer to at least zoom level {MIN_VIEWPORT_SYNC_ZOOM} to update results by map area.
+                </p>
+              </div>
+            )}
             {viewportScoped.length === 0 && (
               <div className="empty-state">
                 <h2>{isViewportMode ? "No ranges in current map area" : "No ranges match your search"}</h2>
@@ -555,9 +581,65 @@ function buildSearchScore(location, query, tokens) {
   return score
 }
 
+function buildLocationSearchScore(location, query, tokens) {
+  let score = 0
+  const name = (location.name || "").toLowerCase()
+  const address = (location.address || "").toLowerCase()
+  const postcode = (location.postalCode || "").toLowerCase()
+  const postcodeNormalized = location.postcodeNormalized || normalizePostcode(location.postalCode)
+  const queryNormalized = normalizePostcode(query)
+  const area = (location.area || "").toLowerCase()
+
+  if (area === query) score += 90
+  else if (area.startsWith(query)) score += 70
+  else if (area.includes(query)) score += 52
+
+  if (address.includes(query)) score += 45
+  if (postcode.includes(query)) score += 32
+  if (name.includes(query)) score += 14
+
+  if (queryNormalized) {
+    if (postcodeNormalized === queryNormalized) score += 40
+    else if (postcodeNormalized.startsWith(queryNormalized)) score += 26
+    else if (postcodeNormalized.includes(queryNormalized)) score += 18
+  }
+
+  tokens.forEach((token) => {
+    const tokenNormalized = normalizePostcode(token)
+    if (area.includes(token)) score += 14
+    if (address.includes(token)) score += 10
+    if (postcode.includes(token)) score += 8
+    if (name.includes(token)) score += 4
+    if (tokenNormalized && postcodeNormalized.startsWith(tokenNormalized)) score += 7
+  })
+
+  return score
+}
+
 function buildNavigationUrl(location) {
   const destination = location.hasCoords
     ? `${location.lat},${location.lng}`
     : `${location.name || ""} ${location.address || ""}`.trim()
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`
+}
+
+function isStrongLocationMatch(location, query) {
+  const q = String(query || "").trim().toLowerCase()
+  if (!q) return false
+  const tokens = q.split(/\s+/).filter(Boolean)
+  const area = (location.area || "").toLowerCase()
+  const address = (location.address || "").toLowerCase()
+  const postcode = (location.postalCode || "").toLowerCase()
+  const name = (location.name || "").toLowerCase()
+
+  if (area === q || area.startsWith(q) || area.includes(q)) return true
+  if (address.includes(q) || postcode.includes(q)) return true
+
+  if (tokens.length > 1) {
+    const allInLocation = tokens.every((token) => area.includes(token) || address.includes(token))
+    if (allInLocation) return true
+  }
+
+  // Weak fallback for town/city names embedded in venue names.
+  return tokens.some((token) => token.length >= 4 && name.includes(token) && address.includes(token))
 }
