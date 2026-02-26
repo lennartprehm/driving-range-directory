@@ -15,7 +15,6 @@ import {
   getReservationLabel,
   getSourceLinks,
   getTracerLabel,
-  getVerifiedOnLabel
 } from "../lib/enrichment-utils"
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://driving-ranges.co.uk"
@@ -23,15 +22,14 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://driving-ranges.co.u
 export default function LocationPage({ location }) {
   const title = `${location.name} | UK Driving Range Directory`
   const description = cleanText(location.descriptionText || location.address || "Driving range profile")
+  const profileImageUrl = getProfileImageUrl(location)
   const pricing = getPricingData(location)
   const sourceLinks = getSourceLinks(location)
-  const verifiedLabel = getVerifiedOnLabel(location)
   const facilityFacts = [
     { kind: "rangeType", label: "Range type", value: getRangeTypeLabel(location) },
     { kind: "bays", label: "Bays", value: getBaysLabel(location) },
     { kind: "tracer", label: "Tracer system", value: getTracerLabel(location) },
-    { kind: "lighting", label: "Lighting", value: getLightingLabel(location) },
-    { kind: "mapped", label: "Mapped", value: location.hasCoords ? "Yes" : "No" }
+    { kind: "lighting", label: "Lighting", value: getLightingLabel(location) }
   ]
   const accessFacts = [
     { kind: "access", label: "Open to non-members", value: getAccessLabel(location) },
@@ -101,6 +99,15 @@ export default function LocationPage({ location }) {
               </a>
             </div>
           </header>
+          {profileImageUrl ? (
+            <figure className="detail-hero-media has-image">
+              <img src={profileImageUrl} alt={`${location.name} driving range`} loading="lazy" />
+            </figure>
+          ) : (
+            <div className="detail-hero-media no-image" aria-hidden="true">
+              <div className="detail-hero-media-badge">Photo coming soon</div>
+            </div>
+          )}
 
           <section className="detail-grid">
             <section className="detail-panel">
@@ -190,8 +197,6 @@ export default function LocationPage({ location }) {
             </p>
           </section>
 
-          {verifiedLabel && <p className="verification-note detail-verified">{verifiedLabel}</p>}
-
           {sourceLinks.length > 0 && (
             <section className="detail-panel detail-sources">
               <h2>Research sources</h2>
@@ -205,15 +210,6 @@ export default function LocationPage({ location }) {
                 ))}
               </ul>
             </section>
-          )}
-
-          {location.detailUrl && (
-            <p>
-              Source profile:{" "}
-              <a href={location.detailUrl} rel="noopener noreferrer" target="_blank">
-                {location.detailUrl}
-              </a>
-            </p>
           )}
         </article>
       </main>
@@ -273,4 +269,21 @@ function buildAdditionalProperties(location) {
       name,
       value
     }))
+}
+
+function getProfileImageUrl(location) {
+  const candidates = [
+    location?.profileImageUrl,
+    location?.photoUrl,
+    location?.imageUrl,
+    location?.image,
+    location?.heroImageUrl,
+    location?.enrichment?.photo_url,
+    location?.enrichment?.image_url
+  ]
+    .map((entry) => cleanText(entry))
+    .filter(Boolean)
+
+  const valid = candidates.find((entry) => /^https?:\/\//i.test(entry) || entry.startsWith("/"))
+  return valid || ""
 }

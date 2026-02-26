@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import rawLocations from "../data/locations.json"
 import TinyIcon from "../components/TinyIcon"
 import {
-  buildDirectoryStats,
   distanceKm,
   isLikelyLocationQuery,
   normalizeLocation,
@@ -28,26 +27,20 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://driving-ranges.co.u
 const DEFAULT_ORIGIN = { lat: 54.3, lng: -2.3 }
 const MAX_VIEWPORT_CANDIDATES = 550
 const normalizedLocations = sortLocations(
-  dedupeById(rawLocations.map((entry) => getEnrichedLocation(normalizeLocation(entry)))),
+  dedupeById(rawLocations.map((entry) => getEnrichedLocation(normalizeLocation(entry)))).filter(
+    (entry) => entry.hasCoords
+  ),
   "a-z"
 )
-const directoryStats = buildDirectoryStats(normalizedLocations)
-const directoryAreas = Array.from(new Set(normalizedLocations.map((loc) => loc.area)))
-  .filter((value) => value !== "Unknown")
-  .slice(0, 200)
 
 export default function Home() {
   const [query, setQuery] = useState("")
-  const [area, setArea] = useState("all")
-  const [sortBy, setSortBy] = useState("nearest")
-  const [showMap, setShowMap] = useState(true)
-  const [syncToMap, setSyncToMap] = useState(true)
+  const sortBy = "nearest"
   const [selectedId, setSelectedId] = useState(null)
   const [visibleCount, setVisibleCount] = useState(20)
   const [originPoint, setOriginPoint] = useState(DEFAULT_ORIGIN)
   const [originSource, setOriginSource] = useState("fallback")
   const [mapViewport, setMapViewport] = useState(null)
-  const [presetContext, setPresetContext] = useState(null)
   const [postcodeGeo, setPostcodeGeo] = useState({
     status: "idle",
     normalized: "",
@@ -56,12 +49,6 @@ export default function Home() {
   const hasSeenViewportChangeRef = useRef(false)
   const lastViewportForQueryResetRef = useRef(null)
   const lastQueryInputAtRef = useRef(0)
-  const [featureFilters, setFeatureFilters] = useState({
-    tracerSystem: "all",
-    floodlit: false,
-    indoor: false,
-    mappableOnly: true
-  })
   const postcodeQuery = useMemo(() => parseUkPostcodeQuery(query), [query])
   const hasActiveSearch = query.trim().length > 0
 
@@ -79,7 +66,6 @@ export default function Home() {
     const preset = fromQuery || fromHost
     if (!preset) return
 
-    setPresetContext(preset)
     setQuery((previous) => (previous.trim() ? previous : preset.name))
   }, [])
 
@@ -135,11 +121,7 @@ export default function Home() {
 
     const base = normalizedLocations
       .filter((loc) => {
-        if (area !== "all" && loc.area !== area) return false
-        if (featureFilters.tracerSystem !== "all" && loc.tracerSystem !== featureFilters.tracerSystem) return false
-        if (featureFilters.floodlit && !loc.floodlit) return false
-        if (featureFilters.indoor && !loc.indoor) return false
-        if (featureFilters.mappableOnly && !loc.hasCoords) return false
+        if (!loc.hasCoords) return false
         return true
       })
       .map((loc) => ({
@@ -199,10 +181,10 @@ export default function Home() {
     }
 
     return sortLocations(base, sortBy)
-  }, [query, area, featureFilters, sortBy, originPoint, postcodeGeo, postcodeQuery])
+  }, [query, sortBy, originPoint, postcodeGeo, postcodeQuery])
 
   const viewportScoped = useMemo(() => {
-    const shouldScope = showMap && syncToMap && mapViewport && !hasActiveSearch
+    const shouldScope = mapViewport && !hasActiveSearch
     if (!shouldScope) return rankedResults
 
     const center = mapViewport.center || originPoint
@@ -226,11 +208,7 @@ export default function Home() {
     }
 
     return capped
-  }, [rankedResults, showMap, syncToMap, mapViewport, sortBy, originPoint, hasActiveSearch])
-  const viewportInBoundsCount = useMemo(() => {
-    if (!(showMap && syncToMap && mapViewport && !hasActiveSearch)) return 0
-    return rankedResults.filter((loc) => isLocationInBounds(loc, mapViewport)).length
-  }, [showMap, syncToMap, mapViewport, rankedResults, hasActiveSearch])
+  }, [rankedResults, mapViewport, sortBy, originPoint, hasActiveSearch])
 
   const searchViewport = useMemo(() => {
     if (!hasActiveSearch) return null
@@ -265,14 +243,9 @@ export default function Home() {
 
   useEffect(() => {
     setVisibleCount(20)
-  }, [query, area, featureFilters, sortBy, originPoint])
+  }, [query, sortBy, originPoint])
 
   const visibleResults = useMemo(() => viewportScoped.slice(0, visibleCount), [viewportScoped, visibleCount])
-
-  const selectedLocation = useMemo(
-    () => viewportScoped.find((loc) => loc.id === selectedId) || null,
-    [viewportScoped, selectedId]
-  )
 
   useEffect(() => {
     if (!selectedId) return
@@ -286,9 +259,9 @@ export default function Home() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Door2Sun UK Driving Range Directory",
+    name: "Rangely UK Driving Range Directory",
     url: siteUrl,
-    description: "Search and compare golf driving ranges in the UK by map, area, and facilities.",
+    description: "Find UK golf driving ranges by map, town, county, or postcode.",
     potentialAction: {
       "@type": "SearchAction",
       target: `${siteUrl}/?q={search_term_string}`,
@@ -313,7 +286,7 @@ export default function Home() {
 
     if (!hasSeenViewportChangeRef.current) {
       hasSeenViewportChangeRef.current = true
-    } else if (syncToMap && query.trim() && movedEnoughToReset && elapsedSinceQueryInput > 1400) {
+    } else if (query.trim() && movedEnoughToReset && elapsedSinceQueryInput > 1400) {
       // Map-first interaction overrides typed search after a meaningful pan/zoom.
       setQuery("")
     }
@@ -323,23 +296,23 @@ export default function Home() {
       if (isSimilarViewport(prev, viewport)) return prev
       return viewport
     })
-  }, [query, syncToMap])
+  }, [query])
 
-  const isViewportMode = showMap && syncToMap && Boolean(mapViewport) && !hasActiveSearch
+  const isViewportMode = Boolean(mapViewport) && !hasActiveSearch
 
   return (
     <>
       <Head>
-        <title>UK Driving Range Directory | Find Golf Practice Facilities</title>
+        <title>Rangely | Find Golf Driving Ranges Near You</title>
         <meta
           name="description"
-          content="Search 800+ UK golf driving ranges by map, location, tracer system, floodlights, indoor facilities, and bay counts."
+          content="Find UK golf driving ranges on a live map. Search by town, county, or postcode and choose where to practice."
         />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta property="og:title" content="UK Driving Range Directory" />
+        <meta property="og:title" content="Rangely | UK Driving Range Directory" />
         <meta
           property="og:description"
-          content="Find UK golf driving ranges with practical filters and map view. Compare facilities before you go."
+          content="Find UK golf driving ranges on a live map. Search by town, county, or postcode and choose where to practice."
         />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={siteUrl} />
@@ -349,41 +322,19 @@ export default function Home() {
       </Head>
 
       <main className="page-shell">
-        <section className="hero">
-          <div className="hero-grid">
-            <div>
-              <p className="hero-kicker">Door2Sun Directory</p>
-              <h1>Map-first UK driving range discovery</h1>
-              <p>
-                Move the map to update nearby results instantly, compare facilities side-by-side, and find better practice options faster.
-              </p>
-              <div className="feature-pills">
-                <span>Live viewport sync</span>
-                <span>Smart postcode search</span>
-                <span>Nearest-first ranking</span>
-              </div>
+        <section className="hero title-hero">
+          <img src="/images/rangely-logo-overlay.png" alt="Rangely logo" className="title-hero-logo" />
+          <div className="title-hero-overlay">
+            <div className="hero-top-links">
+              <Link href="/about" className="text-link hero-link">
+                About Rangely
+              </Link>
             </div>
-            <div className="hero-orbit" aria-hidden="true">
-              <div className="hero-orbit-core">Range Finder</div>
-            </div>
-          </div>
-          <div className="stat-grid">
-            <article className="stat-card">
-              <div className="stat-value">{directoryStats.total}</div>
-              <div className="stat-label">Listed venues</div>
-            </article>
-            <article className="stat-card">
-              <div className="stat-value">{directoryStats.mapped}</div>
-              <div className="stat-label">Mapped locations</div>
-            </article>
-            <article className="stat-card">
-              <div className="stat-value">{directoryStats.tracerKnown}</div>
-              <div className="stat-label">Tracer system listed</div>
-            </article>
-            <article className="stat-card">
-              <div className="stat-value">{directoryStats.floodlit}</div>
-              <div className="stat-label">Floodlit ranges</div>
-            </article>
+            <p className="hero-kicker">Rangely Directory</p>
+            <h1>Find a golf driving range near you</h1>
+            <p>
+              The most convenient way for UK golfers to find their new favourite driving range. Search by town, county, or postcode, then use the map to quickly find a range that suits your next practice session.
+            </p>
           </div>
         </section>
 
@@ -394,138 +345,31 @@ export default function Home() {
               id="search"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Name, town, county, CT9, CT91QB..."
+              placeholder="Search for town, county or postcode"
               type="search"
             />
           </div>
-
-          <div className="controls-grid">
-            <div className="controls-row">
-              <label htmlFor="area">Area</label>
-              <select id="area" value={area} onChange={(event) => setArea(event.target.value)}>
-                <option value="all">All areas</option>
-                {directoryAreas.map((entry) => (
-                  <option key={entry} value={entry}>
-                    {entry}
-                  </option>
-                ))}
-              </select>
-            </div>
-            <div className="controls-row">
-              <label htmlFor="sortBy">Sort</label>
-              <select id="sortBy" value={sortBy} onChange={(event) => setSortBy(event.target.value)}>
-                <option value="nearest">Nearest first</option>
-                <option value="a-z">A to Z</option>
-                <option value="bays">Most bays first</option>
-                <option value="tracer-system">Tracer system first</option>
-              </select>
-            </div>
-            <div className="controls-row">
-              <label htmlFor="tracerSystem">Tracer system</label>
-              <select
-                id="tracerSystem"
-                value={featureFilters.tracerSystem}
-                onChange={(event) => setFeatureFilters((prev) => ({ ...prev, tracerSystem: event.target.value }))}
-              >
-                <option value="all">All systems</option>
-                <option value="Toptracer">Toptracer</option>
-                <option value="Trackman">Trackman</option>
-                <option value="Unknown">Unknown</option>
-              </select>
-            </div>
-          </div>
-
-          <div className="chip-row">
-            <button
-              className={featureFilters.floodlit ? "chip active" : "chip"}
-              onClick={() => setFeatureFilters((prev) => ({ ...prev, floodlit: !prev.floodlit }))}
-              type="button"
-            >
-              Floodlit
-            </button>
-            <button
-              className={featureFilters.indoor ? "chip active" : "chip"}
-              onClick={() => setFeatureFilters((prev) => ({ ...prev, indoor: !prev.indoor }))}
-              type="button"
-            >
-              Indoor
-            </button>
-            <button
-              className={featureFilters.mappableOnly ? "chip active" : "chip"}
-              onClick={() => setFeatureFilters((prev) => ({ ...prev, mappableOnly: !prev.mappableOnly }))}
-              type="button"
-            >
-              Mappable only
-            </button>
-            <button
-              className={syncToMap ? "chip active" : "chip"}
-              onClick={() => setSyncToMap((value) => !value)}
-              type="button"
-            >
-              Sync to map
-            </button>
-            <button
-              className="chip clear"
-              onClick={() => {
-                setQuery("")
-                setArea("all")
-                setSortBy("nearest")
-                setSyncToMap(true)
-                setFeatureFilters({ tracerSystem: "all", floodlit: false, indoor: false, mappableOnly: true })
-              }}
-              type="button"
-            >
-              Reset
-            </button>
-          </div>
         </section>
 
-        <section className="status-strip">
-          <div className="status-pill">
-            <strong>{isViewportMode ? viewportScoped.length : rankedResults.length}</strong>{" "}
-            {isViewportMode ? "in map area" : "matching results"}
+        <section className="directory-grid with-map">
+          <div className="map-panel">
+            <MapView
+              locations={rankedResults}
+              selectedId={selectedId}
+              onSelect={(id) => setSelectedId(id)}
+              center={originPoint}
+              centerSource={originSource}
+              searchViewport={searchViewport}
+              onUserLocationResolved={handleUserLocationResolved}
+              onViewportChanged={handleViewportChanged}
+            />
           </div>
-          {isViewportMode && <div className="status-pill">{rankedResults.length} total filtered</div>}
-          {isViewportMode && viewportInBoundsCount > viewportScoped.length && (
-            <div className="status-pill">Capped to {viewportScoped.length} for performance</div>
-          )}
-          <div className="status-pill">Showing {visibleResults.length}</div>
-          <div className="status-pill">Ranked from {originSource === "user" ? "your location" : "UK fallback"}</div>
-          {postcodeQuery && postcodeGeo.status === "loading" && <div className="status-pill">Resolving postcode...</div>}
-          {postcodeQuery && postcodeGeo.status === "ready" && (
-            <div className="status-pill">Postcode anchor: {postcodeGeo.normalized}</div>
-          )}
-          {postcodeQuery && postcodeGeo.status === "error" && (
-            <div className="status-pill">Postcode lookup failed: using text match</div>
-          )}
-          {selectedLocation && <div className="status-pill">Selected: {selectedLocation.name}</div>}
-          {presetContext && <div className="status-pill">Preset: {presetContext.name}</div>}
-          <button className="map-toggle" onClick={() => setShowMap((value) => !value)} type="button">
-            {showMap ? "Hide map" : "Show map"}
-          </button>
-        </section>
-
-        <section className={showMap ? "directory-grid with-map" : "directory-grid"}>
-          {showMap && (
-            <div className="map-panel">
-              <MapView
-                locations={rankedResults}
-                selectedId={selectedId}
-                onSelect={(id) => setSelectedId(id)}
-                center={originPoint}
-                centerSource={originSource}
-                searchViewport={searchViewport}
-                onUserLocationResolved={handleUserLocationResolved}
-                onViewportChanged={handleViewportChanged}
-              />
-            </div>
-          )}
 
           <div className="list-panel">
             {viewportScoped.length === 0 && (
               <div className="empty-state">
-                <h2>{isViewportMode ? "No ranges in current map area" : "No ranges match your filters"}</h2>
-                <p>{isViewportMode ? "Move or zoom the map to discover nearby venues." : "Try a broader area or remove one of the facility chips."}</p>
+                <h2>{isViewportMode ? "No ranges in current map area" : "No ranges match your search"}</h2>
+                <p>{isViewportMode ? "Move or zoom the map to discover nearby venues." : "Try searching with a town, county, or postcode."}</p>
               </div>
             )}
 
@@ -546,13 +390,14 @@ export default function Home() {
                   </div>
                   <p className="address">{loc.address || "Address unavailable"}</p>
                   <div className="tag-row">
-                    <span className="tag">Tracer: {tracerLabel}</span>
+                    {tracerLabel !== "Unknown" && <span className="tag">Tracer: {tracerLabel}</span>}
                     {Number.isFinite(loc._postcodeDistanceKm) && (
                       <span className="tag">{Math.round(loc._postcodeDistanceKm)} km from postcode</span>
                     )}
                     {Number.isFinite(loc._mapDistanceKm) && <span className="tag">{Math.round(loc._mapDistanceKm)} km from map center</span>}
-                    {!Number.isFinite(loc._mapDistanceKm) && Number.isFinite(loc._distanceKm) && <span className="tag">{Math.round(loc._distanceKm)} km away</span>}
-                    {loc.hasCoords && <span className="tag">Mapped</span>}
+                    {!Number.isFinite(loc._mapDistanceKm) && Number.isFinite(loc._distanceKm) && (
+                      <span className="tag">{Math.round(loc._distanceKm)} km away</span>
+                    )}
                   </div>
                   {quickFacts.length > 0 && (
                     <dl className="quick-facts-grid">
@@ -592,11 +437,9 @@ export default function Home() {
                         Navigate here
                       </a>
                     </div>
-                    {loc.hasCoords && (
-                      <button className="focus-btn" onClick={() => setSelectedId(loc.id)} type="button">
-                        Focus on map
-                      </button>
-                    )}
+                    <button className="focus-btn" onClick={() => setSelectedId(loc.id)} type="button">
+                      Find on map
+                    </button>
                   </div>
                   {verifiedLabel && <p className="verification-note">{verifiedLabel}</p>}
                 </article>
@@ -611,15 +454,6 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="seo-copy">
-          <h2>What makes this directory useful</h2>
-          <p>
-            It focuses on practical decision data: location quality, map visibility, and core training facilities such as tracer system type, floodlighting, and bay availability.
-          </p>
-          <p>
-            The interface is now map-synced: pan and zoom to a region, and the list updates automatically in real-time like modern location discovery applications.
-          </p>
-        </section>
       </main>
     </>
   )

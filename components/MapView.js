@@ -72,7 +72,7 @@ export default function MapView({
 
   const key = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || ""
   const { isLoaded, loadError } = useJsApiLoader({
-    id: "door2sun-google-map",
+    id: "rangly-google-map",
     googleMapsApiKey: key
   })
   const markerIcons = useMemo(() => {
@@ -259,9 +259,13 @@ export default function MapView({
               <div style={{ fontSize: "0.86rem", marginTop: 4 }}>
                 {activeInfoLocation.address || "Address unavailable"}
               </div>
-              <div style={{ fontSize: "0.82rem", marginTop: 6 }}>
-                {activeInfoLocation.bays ? `${activeInfoLocation.bays} bays` : "Bay count unavailable"} | Tracer system: {activeInfoLocation.tracerSystem}
-              </div>
+              {(activeInfoLocation.bays || activeInfoLocation.tracerSystem !== "Unknown") && (
+                <div style={{ fontSize: "0.82rem", marginTop: 6 }}>
+                  {[activeInfoLocation.bays ? `${activeInfoLocation.bays} bays` : "", activeInfoLocation.tracerSystem !== "Unknown" ? `Tracer: ${activeInfoLocation.tracerSystem}` : ""]
+                    .filter(Boolean)
+                    .join(" | ")}
+                </div>
+              )}
               <div style={{ marginTop: 8 }}>
                 <Link href={`/${activeInfoLocation.slug}`}>View details</Link>
               </div>
@@ -269,13 +273,6 @@ export default function MapView({
           </InfoWindowF>
         )}
       </GoogleMap>
-
-      <div className="map-hint">
-        {markersForRender.length} markers rendered | {markersInView.length} in current view
-      </div>
-      <div className="map-hint" style={{ bottom: "3rem" }}>
-        Live sync: {centerSource === "user" ? "your location" : "fallback UK area"}
-      </div>
     </div>
   )
 }
